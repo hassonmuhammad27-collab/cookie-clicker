@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cookie Clicker</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f4e1c1;
+    }
+
+    #cookie {
+      width: 200px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    #cookie:active {
+      transform: scale(0.9);
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍪 Cookie Clicker</h1>
+
+  <h2>Cookies: <span id="cookies">0</span></h2>
+  <h3>Cookies per click: <span id="cpc">1</span></h3>
+  <h3>Rebirth Multiplier: x<span id="rebirthMult">1</span></h3>
+
+  <img
+    id="cookie"
+    src="https://upload.wikimedia.org/wikipedia/commons/6/69/Chocolate_Chip_Cookie.png"
+    onclick="clickCookie()"
+  >
+
+  <audio id="clickSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-16.mp3" type="audio/mpeg">
+  </audio>
+
+  <hr>
+
+  <h2>Upgrades</h2>
+  <p>Upgrade Cost: <span id="upgradeCost">10</span></p>
+  <button onclick="buyUpgrade()">Buy Upgrade (+1 CPC)</button>
+
+  <hr>
+
+  <h2>Rebirth</h2>
+  <p>Rebirth Cost: 100 cookies</p>
+  <button onclick="rebirth()">Rebirth (Double Click Power)</button>
+
+  <script>
+    let cookies = 0;
+    let cookiesPerClick = 1;
+    let upgradeCost = 10;
+    let rebirthMultiplier = 1;
+
+    function clickCookie() {
+      cookies += cookiesPerClick * rebirthMultiplier;
+
+      const sound = document.getElementById("clickSound");
+      sound.currentTime = 0;
+      sound.play();
+
+      updateUI();
+    }
+
+    function buyUpgrade() {
+      if (cookies >= upgradeCost) {
+        cookies -= upgradeCost;
+        cookiesPerClick += 1;
+        upgradeCost = Math.floor(upgradeCost * 1.5);
+        updateUI();
+      } else {
+        alert("Not enough cookies!");
+      }
+    }
+
+    function rebirth() {
+      if (cookies >= 100) {
+        cookies = 0;
+        cookiesPerClick = 1;
+        upgradeCost = 10;
+        rebirthMultiplier *= 2;
+        updateUI();
+        alert("Rebirth complete! Click power doubled!");
+      } else {
+        alert("You need 100 cookies to rebirth!");
+      }
+    }
+
+    function updateUI() {
+      document.getElementById("cookies").innerText = cookies;
+      document.getElementById("cpc").innerText = cookiesPerClick;
+      document.getElementById("upgradeCost").innerText = upgradeCost;
+      document.getElementById("rebirthMult").innerText = rebirthMultiplier;
+    }
+  </script>
+
+</body>
+</html>
